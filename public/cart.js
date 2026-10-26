@@ -1,5 +1,13 @@
+function items() {
+	return [...document.querySelectorAll("#items li")]
+}
+
 function subtotal() {
-	return [...document.querySelectorAll("#items li")].reduce((sum, li) => sum + Number(li.dataset.price), 0)
+	return items().reduce((sum, li) => sum + Number(li.dataset.price), 0)
 }
 
 document.querySelector("[data-testid=total]").textContent = String(subtotal())
+document.querySelector("[data-testid=count]").textContent = String(items().length)
+document.querySelector("button").addEventListener("click", () => {
+	document.querySelector("#status").hidden = false
+})

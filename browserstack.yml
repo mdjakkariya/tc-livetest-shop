@@ -1,0 +1,5 @@
+# Credentials come from BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY.
+projectName: tc-livetest-shop
+buildName: shop-nightly
+browserstackAutomate: false
+testObservability: true
