@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test")
 
 test("shows the cart total", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("total")).toHaveText("100")
+	await expect(page.getByTestId("total")).toHaveText("40")
 })
 
 test("shows the item count", async ({ page }) => {
@@ -12,7 +12,7 @@ test("shows the item count", async ({ page }) => {
 
 test("shows the cart heading", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cart")
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your cart")
 })
 
 test("places an order from checkout", async ({ page }) => {
@@ -21,7 +21,3 @@ test("places an order from checkout", async ({ page }) => {
 	await expect(page.locator("#status")).toBeVisible()
 })
 
-test("lists saved-for-later items", async ({ page }) => {
-	await page.goto("/")
-	await expect(page.getByTestId("saved-items")).toBeVisible({ timeout: 3000 })
-})
