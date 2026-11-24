@@ -9,7 +9,12 @@
   </ul>
   <p>Items: <span data-testid="count">2</span></p>
   <p>Total: $<span data-testid="total">100</span></p>
-  <button data-testid="checkout">Checkout</button>
+  <div id="discount-section">
+    <input id="discount-input" data-testid="discount-input" type="text" placeholder="Discount code" aria-label="Discount code" />
+    <button id="apply-btn" data-testid="apply-btn" disabled>Apply</button>
+  </div>
+  <p id="discount-msg" data-testid="discount-msg" aria-live="polite"></p>
+  <button id="checkout-btn" data-testid="checkout">Checkout</button>
   <p id="status" hidden>Order placed</p>
   <script src="cart.js"></script>
 </body>
