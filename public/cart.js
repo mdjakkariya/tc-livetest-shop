@@ -7,7 +7,7 @@ function subtotal() {
 }
 
 document.querySelector("[data-testid=total]").textContent = String(subtotal())
-document.querySelector("[data-testid=count]").textContent = String(items().length)
+document.querySelector("[data-testid=item-count]").textContent = String(items().length)
 document.querySelector("button").addEventListener("click", () => {
 	document.querySelector("#status").hidden = false
 })
