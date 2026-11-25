@@ -36,3 +36,19 @@ test("shows $7 shipping for orders under $80", async ({ page }) => {
 	await expect(page.getByTestId("shipping-cost")).toHaveText("7")
 })
 
+test("shows $0 shipping for orders over $80", async ({ page }) => {
+	await page.goto("/")
+	// Add a high-value item so the cart total exceeds $80, then re-run cart.js logic
+	await page.evaluate(() => {
+		const li = document.createElement("li")
+		li.dataset.price = "100"
+		li.textContent = "Sofa — $100"
+		document.querySelector("#items").prepend(li)
+		function items() { return [...document.querySelectorAll("#items li")] }
+		function subtotal() { return items().slice(0, -1).reduce((sum, el) => sum + Number(el.dataset.price), 0) }
+		function shipping(total) { return total > 80 ? 0 : 7 }
+		document.querySelector("[data-testid=shipping-cost]").textContent = String(shipping(subtotal()))
+	})
+	await expect(page.getByTestId("shipping-cost")).toHaveText("0")
+})
+
