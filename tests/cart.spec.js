@@ -73,3 +73,11 @@ test("mixed-case coupon code (sAvE10) applies the discount", async ({ page }) =>
 	await expect(page.getByTestId("coupon-message")).toHaveText("SAVE10 applied")
 	await expect(page.getByTestId("total")).toHaveText("36")
 })
+
+test("an expired coupon code shows an error and leaves the total unchanged", async ({ page }) => {
+	await page.goto("/")
+	await page.getByTestId("coupon-code").fill("EXPIRED10")
+	await page.getByTestId("apply-coupon").click()
+	await expect(page.getByTestId("coupon-message")).toHaveText("That code isn't valid")
+	await expect(page.getByTestId("total")).toHaveText("40")
+})
