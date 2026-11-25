@@ -25,3 +25,14 @@ test("lists saved-for-later items", async ({ page }) => {
 	await page.goto("/")
 	await expect(page.getByTestId("saved-items")).toBeVisible({ timeout: 3000 })
 })
+
+test("shows the shipping line in the cart", async ({ page }) => {
+	await page.goto("/")
+	await expect(page.getByTestId("shipping")).toBeVisible()
+})
+
+test("shows $7 shipping for orders under $80", async ({ page }) => {
+	await page.goto("/")
+	await expect(page.getByTestId("shipping-cost")).toHaveText("7")
+})
+
