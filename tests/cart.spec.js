@@ -28,5 +28,5 @@ test("lists saved-for-later items", async ({ page }) => {
 
 test("shows the checkout button", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("checkout-button")).toHaveText("Checkout")
+	await expect(page.getByTestId("checkout")).toHaveText("Checkout")
 })
