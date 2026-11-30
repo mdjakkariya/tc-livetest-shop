@@ -25,3 +25,8 @@ test("lists saved-for-later items", async ({ page }) => {
 	await page.goto("/")
 	await expect(page.getByTestId("saved-items")).toBeVisible({ timeout: 3000 })
 })
+
+test("shows the checkout button", async ({ page }) => {
+	await page.goto("/")
+	await expect(page.getByTestId("checkout-button")).toHaveText("Checkout")
+})
