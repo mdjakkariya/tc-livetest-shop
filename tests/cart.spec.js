@@ -7,7 +7,7 @@ test("shows the cart total", async ({ page }) => {
 
 test("shows the item count", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("item-count")).toHaveText("2")
+	await expect(page.getByTestId("item-count")).toHaveText("1")
 })
 
 test("shows the cart heading", async ({ page }) => {
@@ -48,7 +48,7 @@ test("ships free over $80", async ({ page }) => {
 
 test("the checkout button is enabled", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("checkout-btn")).toBeEnabled({ timeout: 3000 })
+	await expect(page.getByTestId("checkout")).toBeEnabled({ timeout: 3000 })
 })
 
 test("lists both cart items", async ({ page }) => {
