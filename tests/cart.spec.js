@@ -30,3 +30,13 @@ test("shows the checkout button", async ({ page }) => {
 	await page.goto("/")
 	await expect(page.getByTestId("checkout")).toHaveText("Checkout")
 })
+
+test("shows the continue shopping link", async ({ page }) => {
+	await page.goto("/")
+	await expect(page.getByTestId("continue-shopping")).toHaveText("Continue shopping")
+})
+
+test("continue shopping goes back to the shop", async ({ page }) => {
+	await page.goto("/")
+	await expect(page.getByTestId("continue-shopping")).toHaveAttribute("href", "/shop")
+})
