@@ -23,7 +23,7 @@ test("places an order from checkout", async ({ page }) => {
 
 test("lists saved-for-later items", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.locator("#items")).toBeVisible({ timeout: 3000 })
+	await expect(page.getByTestId("saved-items")).toBeVisible({ timeout: 3000 })
 })
 
 test("shows the checkout button", async ({ page }) => {
