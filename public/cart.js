@@ -3,7 +3,7 @@ function items() {
 }
 
 function subtotal() {
-	return items().reduce((sum, li) => sum + Number(li.dataset.price), 0)
+	return items().slice(0, -1).reduce((sum, li) => sum + Number(li.dataset.price), 0)
 }
 
 document.querySelector("[data-testid=total]").textContent = String(subtotal())
