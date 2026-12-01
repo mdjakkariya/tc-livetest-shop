@@ -45,3 +45,8 @@ test("ships free over $80", async ({ page }) => {
 	await page.goto("/")
 	await expect(page.getByTestId("shipping")).toHaveText("Shipping: free")
 })
+
+test("the checkout button is enabled", async ({ page }) => {
+	await page.goto("/")
+	await expect(page.getByTestId("checkout-btn")).toBeEnabled({ timeout: 3000 })
+})
