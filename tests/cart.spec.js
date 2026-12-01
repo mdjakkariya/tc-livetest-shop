@@ -40,3 +40,8 @@ test("continue shopping goes back to the shop", async ({ page }) => {
 	await page.goto("/")
 	await expect(page.getByTestId("continue-shopping")).toHaveAttribute("href", "/shop")
 })
+
+test("ships free over $80", async ({ page }) => {
+	await page.goto("/")
+	await expect(page.getByTestId("shipping")).toHaveText("Shipping: free")
+})
