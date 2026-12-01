@@ -13,4 +13,4 @@ document.querySelector("button").addEventListener("click", () => {
 })
 
 document.querySelector("[data-testid=shipping]").textContent =
-	"Shipping: " + (items().reduce((sum, li) => sum + Number(li.dataset.price), 0) >= 80 ? "free" : "$5")
+	"Shipping: " + (items().reduce((sum, li) => sum + Number(li.dataset.price), 0) > 100 ? "free" : "$5")
