@@ -43,5 +43,5 @@ test("continue shopping goes back to the shop", async ({ page }) => {
 
 test("ships free over $80", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("shipping")).toHaveText("Shipping: free")
+	await expect(page.getByTestId("shipping-cost")).toHaveText("Shipping: free")
 })
