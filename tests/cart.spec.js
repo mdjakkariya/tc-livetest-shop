@@ -55,3 +55,8 @@ test("lists both cart items", async ({ page }) => {
 	await page.goto("/")
 	await expect(page.locator("#items li")).toHaveCount(2)
 })
+
+test("shows the shipping line", async ({ page }) => {
+	await page.goto("/")
+	await expect(page.getByTestId("shipping-fee")).toBeVisible({ timeout: 3000 })
+})
