@@ -7,7 +7,7 @@ test("shows the cart total", async ({ page }) => {
 
 test("shows the item count", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("item-count")).toHaveText("1")
+	await expect(page.getByTestId("item-count")).toHaveText("2")
 })
 
 test("shows the cart heading", async ({ page }) => {
