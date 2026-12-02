@@ -7,17 +7,17 @@ test("shows the cart total", async ({ page }) => {
 
 test("shows the item count", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("count")).toHaveText("2")
+	await expect(page.getByTestId("item-count")).toHaveText("2")
 })
 
 test("shows the cart heading", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cart")
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your cart")
 })
 
 test("places an order from checkout", async ({ page }) => {
 	await page.goto("/")
-	await page.locator("#checkout-btn").click()
+	await page.getByTestId("checkout").click()
 	await expect(page.locator("#status")).toBeVisible()
 })
 
@@ -28,27 +28,27 @@ test("lists saved-for-later items", async ({ page }) => {
 
 test("shows the checkout button", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("checkout-button")).toHaveText("Checkout")
+	await expect(page.getByTestId("checkout")).toHaveText("Checkout")
 })
 
 test("shows the continue shopping link", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("continue-shopping")).toHaveText("Continue shopping")
+	await expect(page.getByTestId("keep-shopping")).toHaveText("Continue shopping")
 })
 
 test("continue shopping goes back to the shop", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("continue-shopping")).toHaveAttribute("href", "/shop")
+	await expect(page.getByTestId("keep-shopping")).toHaveAttribute("href", "/shop")
 })
 
 test("ships free over $80", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("shipping")).toHaveText("Shipping: free")
+	await expect(page.getByTestId("shipping-cost")).toHaveText("Shipping: free")
 })
 
 test("the checkout button is enabled", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("checkout-btn")).toBeEnabled({ timeout: 3000 })
+	await expect(page.getByTestId("checkout")).toBeEnabled({ timeout: 3000 })
 })
 
 test("lists both cart items", async ({ page }) => {
@@ -58,5 +58,5 @@ test("lists both cart items", async ({ page }) => {
 
 test("shows the shipping line", async ({ page }) => {
 	await page.goto("/")
-	await expect(page.getByTestId("shipping-fee")).toBeVisible({ timeout: 3000 })
+	await expect(page.getByTestId("shipping-cost")).toBeVisible({ timeout: 3000 })
 })
