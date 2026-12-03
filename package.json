@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:bs": "browserstack-node-sdk playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.47.2",
