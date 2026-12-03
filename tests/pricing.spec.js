@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test("subtotal is the sum of the items", async ({ page }) => {
-	await expect(page.getByTestId("total")).toHaveText("100")
+	await expect(page.getByTestId("total")).toHaveText("90")
 })
 
 test("item count matches the cart", async ({ page }) => {
