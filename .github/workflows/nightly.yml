@@ -12,6 +12,14 @@ on:
         description: "Test Reporting build name"
         type: string
         default: shop-nightly
+      local:
+        description: "Report as a local (non-CI) run"
+        type: boolean
+        default: false
+      spec:
+        description: "Only run this spec (blank = all)"
+        type: string
+        default: ""
 jobs:
   e2e:
     runs-on: ubuntu-latest
@@ -26,4 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm ci
-      - run: npx browserstack-node-sdk playwright test --reporter=list
+      - if: ${{ !inputs.local }}
+        run: npx browserstack-node-sdk playwright test --reporter=list ${{ inputs.spec }}
+      - if: ${{ inputs.local }}
+        run: env -u CI -u GITHUB_ACTIONS -u GITHUB_RUN_ID -u GITHUB_RUN_NUMBER -u GITHUB_WORKFLOW -u GITHUB_SHA -u GITHUB_REF -u GITHUB_SERVER_URL -u GITHUB_REPOSITORY npx browserstack-node-sdk playwright test --reporter=list ${{ inputs.spec }}
