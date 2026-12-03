@@ -1,4 +1,4 @@
-const LIST = "[data-testid=cart-lines]"
+const LIST = "#cart-items"
 
 function items() {
 	return [...document.querySelectorAll(`${LIST} li`)]
