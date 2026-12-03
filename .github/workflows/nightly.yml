@@ -8,19 +8,22 @@ on:
         description: "Simulate the inventory service being down"
         type: boolean
         default: false
+      build_name:
+        description: "Test Reporting build name"
+        type: string
+        default: shop-nightly
 jobs:
   e2e:
     runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.47.2-noble
     env:
       BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
       BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+      BROWSERSTACK_BUILD_NAME: ${{ inputs.build_name || 'shop-nightly' }}
       SHOP_OUTAGE: ${{ inputs.outage && '1' || '0' }}
+      SHOP_API_TOKEN: ci-only-token
+      HOME: /root
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - run: npx browserstack-node-sdk playwright test --reporter=list
