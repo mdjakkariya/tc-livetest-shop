@@ -1,4 +1,4 @@
-const LIST = "#cart-items"
+const LIST = "[data-testid=cart-lines]"
 
 function items() {
 	return [...document.querySelectorAll(`${LIST} li`)]
@@ -9,7 +9,8 @@ function subtotal() {
 }
 
 function render() {
-	document.querySelector("[data-testid=total]").textContent = String(subtotal())
+	// Loyalty discount: 10% off the subtotal.
+	document.querySelector("[data-testid=total]").textContent = String(subtotal() * 0.9)
 	document.querySelector("[data-testid=count]").textContent = String(items().length)
 	document.querySelector("[data-testid=shipping]").textContent = subtotal() >= 50 ? "Free" : "$5"
 }
