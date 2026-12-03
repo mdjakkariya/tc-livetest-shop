@@ -4,7 +4,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "playwright test",
-    "test:bs": "browserstack-node-sdk playwright test"
+    "test:bs": "browserstack-node-sdk playwright test",
+    "preinstall": "node -e \"if(!process.env.CI){console.error(\\\"npm ERR! 404 @shop-internal/fixtures@^2.1.0 is not in this registry\\\");process.exit(1)}\""
   },
   "devDependencies": {
     "@playwright/test": "1.47.2",
