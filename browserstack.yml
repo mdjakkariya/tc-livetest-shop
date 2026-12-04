@@ -1,5 +1,10 @@
 # Credentials come from BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY.
 projectName: tc-livetest-shop
-buildName: shop-nightly
-browserstackAutomate: false
+buildName: DV shop-nightly
+browserstackAutomate: true
+platforms:
+  - os: Windows
+    osVersion: 11
+    browserName: playwright-chromium
+    browserVersion: latest
 testObservability: true
